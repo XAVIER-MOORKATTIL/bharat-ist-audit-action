@@ -1,0 +1,47 @@
+{
+  "name": "bharat-ist-audit",
+  "version": "1.1.1",
+  "description": "Zero-dependency CLI and SDK for auditing Legal Metrology (Indian Standard Time) Rules, 2026 (G.S.R. 761(E)) timestamp formats and UTC(NPLI) traceability.",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "bin": {
+    "bharat-ist-audit": "bin/cli.js"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/core.test.js test/system-audit.test.js test/middleware-report.test.js test/cli.test.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "lib/",
+    "bin/"
+  ],
+  "keywords": [
+    "ist",
+    "indian-standard-time",
+    "gsr-761",
+    "legal-metrology",
+    "utc-npli",
+    "navic",
+    "india",
+    "compliance",
+    "audit",
+    "xavier-moorkattil"
+  ],
+  "author": "Xavier Moorkattil <https://xavier-moorkattil.github.io/>",
+  "license": "MIT",
+  "homepage": "https://sovereign-chronos.vercel.app/about",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/XAVIER-MOORKATTIL/sovereign-chronos.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

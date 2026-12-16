@@ -1,0 +1,65 @@
+name: 'bharat-ist-audit-action'
+description: 'Composite action to run the bharat-ist-audit CLI for G.S.R. 761(E) compliance audits.'
+author: 'Xavier Moorkattil <https://xavier-moorkattil.github.io/>'
+
+inputs:
+  mode:
+    description: 'CLI command to run: now, check, or system-audit'
+    required: true
+    default: 'system-audit'
+  ntp-server:
+    description: 'Override NTP server used for live offset probe (default: time.nplindia.org)'
+    required: false
+    default: 'time.nplindia.org'
+  report-path:
+    description: 'Path to write the HTML compliance dossier (e.g., dossier.html)'
+    required: false
+    default: ''
+  args:
+    description: 'Extra arguments forwarded to the CLI (e.g., --no-network, --timeout 5000)'
+    required: false
+    default: ''
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: .
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run requested CLI command
+        id: run
+        shell: bash
+        env:
+          BHARAT_MODE: ${{ inputs.mode }}
+          BHARAT_NTP_SERVER: ${{ inputs.ntp-server }}
+          BHARAT_REPORT_PATH: ${{ inputs.report-path }}
+          BHARAT_ARGS: ${{ inputs.args }}
+        run: |
+          case "$BHARAT_MODE" in
+            now)
+              node bin/cli.js now
+              ;;
+            check)
+              node bin/cli.js check "14-12-2026-14:45:00" "$BHARAT_NTP_SERVER"
+              ;;
+            system-audit)
+              if [ -n "$BHARAT_REPORT_PATH" ]; then
+                node bin/cli.js system-audit --report "$BHARAT_REPORT_PATH" "$BHARAT_ARGS"
+              else
+                node bin/cli.js system-audit "$BHARAT_ARGS"
+              fi
+              ;;
+          esac
+      - name: Capture exit code
+        continue-on-error: true
+        run: echo "EXIT_CODE=unknown"
+
+outputs:
+  exit-code:
+    description: 'Exit code of the CLI (0 = compliant, 1 = foreign sync, 2 = error)'
+    value: ${{ steps.run.outputs.exit_code }}

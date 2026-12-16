@@ -1,0 +1,33 @@
+# Docker ignore — keep build context lean; only source needed by Dockerfile is sent.
+# Zero host dependencies: no node_modules needed.
+node_modules
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+.git
+.gitignore
+
+# GitHub workflows (publishing only, not runtime)
+.github
+
+# Local dev / IDE / OS artifacts
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Logs & reports (except allow dossier.html example?)
+*.log
+*.tgz
+
+# Editor temp & lock (package-lock excluded since zero deps)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Coverage & test outputs (test sources already included in build stage,
+# but runtime stage copies only prod files; ignore generated artifacts)
+coverage/
+.nyc_output/
+*.html.bak
